@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #f6f4ef;
+    color: #0d0d0d;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+}
+
+.swiss-grid-bg {
+  background-image: linear-gradient(to right, rgba(13, 13, 13, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 13, 13, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
