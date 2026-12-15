@@ -10,7 +10,7 @@ export default function StepProgress({ stepStates, isLoading }) {
           HOW IT WORKS · 6-STEP VERIFICATION PIPELINE
         </div>
         {isLoading && (
-          <div className="font-mono text-xs text-[#FF5500] font-semibold uppercase tracking-wider flex items-center gap-1.5">
+          <div className="font-mono text-xs text-[#16A34A] font-semibold uppercase tracking-wider flex items-center gap-1.5">
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
             <span>Executing sequentially</span>
           </div>
@@ -28,7 +28,7 @@ export default function StepProgress({ stepStates, isLoading }) {
           if (isShowCard && (isDone || isActive)) {
             cardClass = "bg-[#0D0D0D] text-white shadow-brutal";
           } else if (isActive) {
-            cardClass = "bg-[#FF5500] text-white shadow-brutal";
+            cardClass = "bg-[#16A34A] text-white shadow-brutal";
           } else if (isDone) {
             cardClass = "bg-white text-[#0D0D0D] shadow-brutal-sm";
           }
@@ -43,7 +43,7 @@ export default function StepProgress({ stepStates, isLoading }) {
                   <span
                     className={`font-mono text-xs font-bold ${
                       isShowCard && (isDone || isActive)
-                        ? "text-[#DFFF4F]"
+                        ? "text-[#B7F397]"
                         : isActive
                         ? "text-white"
                         : "text-[#FF5500]"
@@ -57,7 +57,7 @@ export default function StepProgress({ stepStates, isLoading }) {
                       className={`w-4 h-4 flex items-center justify-center border border-[#0D0D0D] ${
                         isShowCard
                           ? "bg-[#DFFF4F] text-[#0D0D0D]"
-                          : "bg-[#DFFF4F] text-[#0D0D0D]"
+                          : "bg-[#B7F397] text-[#0D0D0D]"
                       }`}
                     >
                       <Check className="w-3 h-3 stroke-[3]" />

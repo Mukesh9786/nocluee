@@ -35,7 +35,7 @@ function HighlightedQuote({ text, highlights }) {
         return isMatch ? (
           <mark
             key={i}
-            className="bg-[#DFFF4F] text-[#0D0D0D] px-1 py-0.5 font-semibold border-b-2 border-[#FF5500]"
+            className="bg-[#B7F397] text-[#0D0D0D] px-1 py-0.5 font-semibold border-b-2 border-[#16A34A]"
           >
             {part}
           </mark>
@@ -61,7 +61,7 @@ export default function Timeline({ timeline, droppedEntries }) {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5500] font-bold">
+          <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#16A34A] font-bold">
             CHRONOLOGICAL PROVENANCE LEDGER
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
@@ -91,9 +91,9 @@ export default function Timeline({ timeline, droppedEntries }) {
               <div
                 className={`absolute -left-6 sm:-left-9 top-5 w-6 h-6 sm:w-8 sm:h-8 border-2 border-[#0D0D0D] flex items-center justify-center font-mono text-[10px] font-bold ${
                   isPrimary
-                    ? "bg-[#DFFF4F] text-[#0D0D0D]"
+                    ? "bg-[#B7F397] text-[#0D0D0D]"
                     : isUserClaim
-                    ? "bg-[#FF5500] text-white"
+                    ? "bg-[#16A34A] text-white"
                     : "bg-white text-[#0D0D0D]"
                 }`}
               >
@@ -149,7 +149,7 @@ export default function Timeline({ timeline, droppedEntries }) {
                       href={node.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-[#FF5500] hover:underline mt-1 break-all"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-[#16A34A] hover:underline mt-1 break-all"
                     >
                       <span>{node.url}</span>
                       <ExternalLink className="w-3 h-3 shrink-0" />
@@ -160,7 +160,7 @@ export default function Timeline({ timeline, droppedEntries }) {
                 {/* Highlighted exact_wording box */}
                 <div className="border-2 border-[#0D0D0D] bg-[#F6F4EF] p-4 mb-3">
                   <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0D0D0D]/60 mb-1.5">
-                    <Quote className="w-3 h-3 text-[#FF5500]" />
+                    <Quote className="w-3 h-3 text-[#16A34A]" />
                     <span>EXACT WORDING</span>
                   </div>
                   <p className="text-sm sm:text-base leading-relaxed font-medium">
