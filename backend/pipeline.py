@@ -16,6 +16,8 @@ from langfuse import get_client, observe
 from tinyfish import AsyncTinyFish
 
 from models import (
+    ChatMessage,
+    ChatResponse,
     CheckResponse,
     DroppedEntry,
     LedgerCandidate,
@@ -86,6 +88,69 @@ def _safe_langfuse_flush() -> None:
         get_client().flush()
     except Exception:
         pass
+
+
+@observe(name="reality_check_chat", as_type="generation")
+async def chat_with_reality_check_assistant(
+    message: str,
+    history: list[ChatMessage],
+    claim_context: Optional[str] = None,
+) -> ChatResponse:
+    """Answer questions about a claim and the Reality Check Engine's findings."""
+    if not os.getenv("GEMINI_API_KEY", "").strip():
+        raise RuntimeError("GEMINI_API_KEY is not configured")
+
+    transcript = "\n".join(
+        f"{chat.role.upper()}: {chat.content}" for chat in history[-20:]
+    )
+    prompt = (
+        "Conversation history:\n"
+        f"{transcript or '(none)'}\n\n"
+        "Latest user message:\n"
+        f"{message}\n"
+    )
+    if claim_context:
+        prompt += f"\nReality Check result context:\n{claim_context[:4000]}\n"
+
+    agent = Agent(
+        name="reality_check_assistant",
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        instruction=(
+            "You are a factual, concise assistant for the Reality Check Engine. "
+            "Explain claims, provenance, evidence, uncertainty, and verdict terminology. "
+            "Use the provided Reality Check result context when relevant. "
+            "Do not invent sources, quotes, dates, or conclusions that are not in the context. "
+            "Clearly distinguish verified evidence from inference and ask a clarifying question "
+            "when the user's request is ambiguous."
+        ),
+    )
+    runner = InMemoryRunner(agent=agent, app_name="reality_check_engine_chat")
+    session = await runner.session_service.create_session(
+        app_name=runner.app_name,
+        user_id="reality_check_chat_user",
+    )
+    user_message = types.Content(
+        role="user",
+        parts=[types.Part.from_text(text=prompt)],
+    )
+
+    chunks: list[str] = []
+    async for event in runner.run_async(
+        user_id="reality_check_chat_user",
+        session_id=session.id,
+        new_message=user_message,
+    ):
+        if event.content and event.content.parts:
+            for part in event.content.parts:
+                if getattr(part, "text", None):
+                    chunks.append(part.text)
+
+    answer = "\n".join(chunks).strip()
+    if not answer:
+        raise RuntimeError("The chatbot returned an empty response")
+
+    _safe_langfuse_flush()
+    return ChatResponse(message=answer)
 
 
 @observe(name="google_adk_agent_call", as_type="generation")
@@ -429,7 +494,7 @@ async def step_04_verify(
     candidates: list[LedgerCandidate],
     *,
     verify_http: bool = True,
-) -> tuple[list[Any], list[DroppedEntry]]:
+) -> tuple:
     """04 Verify: Strict deterministic Python verification."""
     return await verify_and_sort_ledger(candidates, verify_http=verify_http)
 
