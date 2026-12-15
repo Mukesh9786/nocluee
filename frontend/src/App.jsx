@@ -4,6 +4,7 @@ import HeroInput from "./components/HeroInput";
 import StepProgress from "./components/StepProgress";
 import VerdictBanner from "./components/VerdictBanner";
 import Timeline from "./components/Timeline";
+import Chatbot from "./components/Chatbot";
 import { PIPELINE_STEPS } from "./constants/verdicts";
 
 const DEFAULT_SAMPLES = [
@@ -188,6 +189,8 @@ export default function App() {
           </>
         )}
       </main>
+
+      <Chatbot result={result} />
 
       <footer className="border-t-2 border-[#0D0D0D] bg-[#F6F4EF] py-4">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0D0D0D]/70">

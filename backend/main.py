@@ -12,8 +12,15 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
-from models import CheckRequest, CheckResponse, PipelineStepId, SampleClaim
-from pipeline import SAMPLE_CLAIMS, run_reality_check
+from models import (
+    ChatRequest,
+    ChatResponse,
+    CheckRequest,
+    CheckResponse,
+    PipelineStepId,
+    SampleClaim,
+)
+from pipeline import SAMPLE_CLAIMS, chat_with_reality_check_assistant, run_reality_check
 
 # Load root .env before importing/using SDK clients
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -114,3 +121,17 @@ async def check_claim_stream(payload: CheckRequest) -> StreamingResponse:
             "X-Accel-Buffering": "no",
         },
     )
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+async def chat(payload: ChatRequest) -> ChatResponse:
+    try:
+        return await chat_with_reality_check_assistant(
+            message=payload.message,
+            history=payload.history,
+            claim_context=payload.claim_context,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Chat failed: {exc}") from exc
